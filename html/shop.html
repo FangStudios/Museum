@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Your Museum Name">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Souvenir Shop</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <h1>The City Museum</h1>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li><a href="collections.html">Collections</a></li>
+        <li><a href="shop.html" class="active">Souvenir Shop</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Souvenir Shop</h2>
+
+    <!-- Product Grid -->
+    <div class="grid">
+      <div class="card">
+        <img src="../images/HistoryBook.png" alt="Books">
+        <h3>Books</h3>
+        <p>$20</p>
+        <button onclick="addToCart('Books', 20)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="../images/GiftBag.png" alt="Gifts">
+        <h3>Gifts</h3>
+        <p>$15</p>
+        <button onclick="addToCart('Gifts', 15)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="../images/Poster.png" alt="Posters & Prints">
+        <h3>Posters & Prints</h3>
+        <p>$10</p>
+        <button onclick="addToCart('Posters & Prints', 10)">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Cart Section -->
+    <section class="cart">
+      <h2>Your Cart</h2>
+      <ul id="cart-items"></ul>
+      <p><strong>Total: $<span id="total">0</span></strong></p>
+    </section>
+
+    <!-- Checkout Form -->
+    <section class="checkout">
+      <h2>Checkout</h2>
+      <form>
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+
+        <label for="address">Shipping Address:</label>
+        <textarea id="address" rows="3" required></textarea>
+
+        <label for="payment">Payment Method:</label>
+        <select id="payment" required>
+          <option value="">Select</option>
+          <option value="credit">Credit Card</option>
+          <option value="paypal">PayPal</option>
+        </select>
+
+        <button type="submit">Place Order</button>
+      </form>
+    </section>
+  </main>
+
+  <footer><p>"This is a fictitious website created purely for academic purposes."</p>
+      <p>AI statement: Some written content and images created with the assistance of an AI tool.</p>
+      <p>&copy; <span id="year"></span> The City Museum</p>
+  </footer>
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(item, price) {
+      cart.push({item, price});
+      total += price;
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartList = document.getElementById("cart-items");
+      const totalDisplay = document.getElementById("total");
+      cartList.innerHTML = "";
+      cart.forEach(c => {
+        let li = document.createElement("li");
+        li.textContent = `${c.item} - $${c.price}`;
+        cartList.appendChild(li);
+      });
+      totalDisplay.textContent = total;
+    }
+  </script>
+</body>
+</html>
